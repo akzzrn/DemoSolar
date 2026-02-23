@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>U Energy Solar | Engineered Energy Independence</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&family=JetBrains+Mono:wght@400;700&family=Playfair+Display:ital,wght@1,400;1,600&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#0D0D12',
+                        champagne: '#C9A84C',
+                        ivory: '#FAF8F5',
+                        slate: '#2A2A35',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    borderRadius: {
+                        '4xl': '2rem',
+                        '5xl': '3rem',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* Core Formations */
+        body {
+            background-color: #0D0D12;
+            color: #FAF8F5;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Cinematic Shuffler */
+        .shuffler-track {
+            animation: shuffle 9s infinite cubic-bezier(0.215, 0.61, 0.355, 1);
+        }
+        @keyframes shuffle {
+            0%, 25% { transform: translateY(0); }
+            33%, 58% { transform: translateY(-5rem); }
+            66%, 91% { transform: translateY(-10rem); }
+            100% { transform: translateY(-15rem); }
+        }
+
+        /* System Architecture Scanner */
+        .scanner-line {
+            animation: scan 3s ease-in-out infinite alternate;
+        }
+        @keyframes scan {
+            0% { top: 0%; opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { top: 100%; opacity: 0; }
+        }
+
+        /* Custom Selection */
+        ::selection {
+            background-color: #C9A84C;
+            color: #0D0D12;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-champagne selection:text-obsidian relative">
+
+    <div class="pointer-events-none fixed inset-0 z-50 h-full w-full opacity-5 mix-blend-overlay">
+        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <filter id="noiseFilter">
+                <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch" />
+            </filter>
+            <rect width="100%" height="100%" filter="url(#noiseFilter)" />
+        </svg>
+    </div>
+
+    <nav class="fixed top-6 left-1/2 -translate-x-1/2 z-40 w-[95%] max-w-7xl">
+        <div class="flex items-center justify-between px-8 py-4 bg-obsidian/40 backdrop-blur-md border border-champagne/20 rounded-full transition-all duration-500 hover:border-champagne/50">
+            <div class="font-sans font-bold tracking-tight text-xl">U Energy Solar.</div>
+            <div class="hidden md:flex gap-8 font-mono text-xs uppercase tracking-widest text-ivory/70">
+                <a href="#solutions" class="hover:text-champagne transition-colors transform hover:-translate-y-[1px]">Solutions</a>
+                <a href="#process" class="hover:text-champagne transition-colors transform hover:-translate-y-[1px]">Process</a>
+                <a href="#projects" class="hover:text-champagne transition-colors transform hover:-translate-y-[1px]">Projects</a>
+            </div>
+            <button class="group relative overflow-hidden rounded-full bg-ivory px-6 py-3 font-mono text-xs uppercase tracking-widest text-obsidian transition-transform hover:scale-[1.03] duration-300">
+                <span class="relative z-10 flex items-center gap-2">
+                    Get Energy Assessment <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                </span>
+            </button>
+        </div>
+    </nav>
+
+    <section class="relative h-[100dvh] w-full flex items-end pb-24 px-6 md:px-16 overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img 
+                src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?q=80&w=2072&auto=format&fit=crop" 
+                alt="Architectural Solar" 
+                class="w-full h-full object-cover grayscale-[30%] contrast-125 brightness-75 scale-105"
+                id="hero-bg"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/60 to-transparent"></div>
+        </div>
+
+        <div class="relative z-10 max-w-4xl">
+            <h1 class="hero-anim leading-[0.9]">
+                <span class="block font-sans font-bold tracking-tighter text-4xl md:text-6xl text-ivory/90 mb-2">Energy independence meets</span>
+                <span class="block font-serif italic text-6xl md:text-8xl text-champagne pr-4">Precision engineering.</span>
+            </h1>
+            <p class="hero-anim mt-8 font-sans text-lg md:text-xl text-ivory/60 max-w-xl font-light leading-relaxed">
+                Premium solar installation engineered for long-term performance, ROI, and architectural integrity.
+            </p>
+            <div class="hero-anim mt-12">
+                <button class="rounded-full bg-champagne text-obsidian px-8 py-5 font-sans font-medium tracking-wide transition-transform hover:scale-[1.03] duration-500 hover:shadow-[0_0_30px_rgba(201,168,76,0.3)]">
+                    Book a Private Energy Review
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section id="solutions" class="py-32 px-6 md:px-16 bg-obsidian">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6">
+            
+            <div class="feature-card bg-slate p-10 rounded-4xl border border-ivory/5 flex flex-col h-[400px] justify-between relative overflow-hidden group">
+                <div class="font-mono text-xs uppercase tracking-widest text-champagne">Financial ROI Modeling</div>
+                <div class="relative h-20 overflow-hidden text-2xl font-sans tracking-tight text-ivory">
+                    <div class="absolute inset-0 flex flex-col shuffler-track">
+                        <span class="h-20 flex items-center">25+ Year Output Forecast</span>
+                        <span class="h-20 flex items-center">Grid Price Inflation Hedge</span>
+                        <span class="h-20 flex items-center">Smart Export Guarantee Revenue</span>
+                        <span class="h-20 flex items-center">25+ Year Output Forecast</span>
+                    </div>
+                </div>
+                <div class="flex justify-between items-end border-t border-ivory/10 pt-6">
+                    <span class="font-mono text-sm text-ivory/50">Data Matrix</span>
+                    <i data-lucide="activity" class="w-6 h-6 text-champagne/50"></i>
+                </div>
+            </div>
+
+            <div class="feature-card bg-slate p-10 rounded-4xl border border-ivory/5 flex flex-col h-[400px] justify-between">
+                <div class="flex justify-between items-center">
+                    <div class="font-mono text-xs uppercase tracking-widest text-champagne">Real-Time Telemetry</div>
+                    <div class="flex items-center gap-2 font-mono text-[10px] text-[#4ade80]">
+                        <div class="w-1.5 h-1.5 rounded-full bg-[#4ade80] animate-pulse"></div> LIVE
+                    </div>
+                </div>
+                <div class="font-mono text-sm leading-loose text-ivory/80">
+                    <p>> Inverter online.</p>
+                    <p>> Battery storage optimized.</p>
+                    <p>> Peak generation 4.8kW.</p>
+                    <p>> Grid draw reduced 62%.</p>
+                    <p class="text-champagne">> System efficiency: 98.4%<span class="animate-pulse">_</span></p>
+                </div>
+                <div class="border-t border-ivory/10 pt-6">
+                    <i data-lucide="shield" class="w-6 h-6 text-champagne/50"></i>
+                </div>
+            </div>
+
+            <div class="feature-card bg-slate p-10 rounded-4xl border border-ivory/5 flex flex-col h-[400px] justify-between relative">
+                <div class="font-mono text-xs uppercase tracking-widest text-champagne z-10">Installation Precision</div>
+                <div class="mt-8 space-y-4 z-10">
+                    <div class="flex items-center gap-4 border-b border-ivory/5 pb-2">
+                        <div class="w-2 h-2 rounded-full bg-champagne/30"></div>
+                        <span class="font-mono text-sm text-ivory/60">Site Survey</span>
+                    </div>
+                    <div class="flex items-center gap-4 border-b border-ivory/5 pb-2">
+                        <div class="w-2 h-2 rounded-full bg-champagne/30"></div>
+                        <span class="font-mono text-sm text-ivory/60">Structural Review</span>
+                    </div>
+                    <div class="flex items-center gap-4 border-b border-ivory/5 pb-2">
+                        <div class="w-2 h-2 rounded-full bg-champagne/30"></div>
+                        <span class="font-mono text-sm text-ivory/60">Grid Certification</span>
+                    </div>
+                    <div class="mt-6 font-mono text-xs text-obsidian bg-champagne px-4 py-2 rounded inline-block">Deploy System</div>
+                </div>
+                <i data-lucide="zap" class="absolute bottom-10 right-10 text-champagne/10 w-24 h-24"></i>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="philosophy" class="relative py-40 px-6 md:px-16 bg-[#0a0a0e] flex items-center justify-center min-h-[80vh]">
+        <div class="text-center w-full max-w-5xl">
+            <p class="font-sans text-xl md:text-3xl text-ivory/40 mb-12">
+                Most solar companies focus on: <span class="text-ivory">selling panels.</span>
+            </p>
+            <p class="font-sans text-3xl md:text-6xl text-ivory/40 leading-tight">
+                We focus on: <br/>
+                <span class="font-serif italic text-champagne phil-word inline-block mt-4">engineering</span>
+                <span class="font-serif italic text-champagne phil-word inline-block mt-4">long-term</span>
+                <span class="font-serif italic text-champagne phil-word inline-block mt-4">energy</span>
+                <span class="font-serif italic text-champagne phil-word inline-block mt-4">infrastructure.</span>
+            </p>
+        </div>
+    </section>
+
+    <section id="process" class="relative bg-obsidian pb-32">
+        <div class="sticky top-0 h-screen w-full flex items-center px-6 md:px-16 bg-obsidian z-10 border-t border-ivory/5 shadow-[0_-20px_50px_rgba(13,13,18,1)]">
+            <div class="max-w-7xl mx-auto w-full flex flex-col md:flex-row justify-between items-center gap-16">
+                <div class="flex-1 max-w-xl">
+                    <div class="font-mono text-champagne text-sm mb-6">STEP 01</div>
+                    <h3 class="font-sans text-4xl md:text-5xl text-ivory font-bold mb-4">Energy Audit</h3>
+                    <p class="font-sans text-xl text-ivory/60 font-light">We analyze your localized grid dependency and architect a tailored yield profile.</p>
+                </div>
+                <div class="w-64 h-64 border border-champagne/20 rounded-full flex items-center justify-center relative hidden md:flex">
+                    <div class="absolute w-48 h-48 border border-champagne/40 rounded-full animate-[spin_10s_linear_infinite]"></div>
+                    <div class="w-2 h-2 bg-champagne rounded-full"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="sticky top-0 h-screen w-full flex items-center px-6 md:px-16 bg-slate z-20 border-t border-ivory/10 shadow-[0_-20px_50px_rgba(0,0,0,0.5)]">
+            <div class="max-w-7xl mx-auto w-full flex flex-col md:flex-row justify-between items-center gap-16">
+                <div class="flex-1 max-w-xl">
+                    <div class="font-mono text-champagne text-sm mb-6">STEP 02</div>
+                    <h3 class="font-sans text-4xl md:text-5xl text-ivory font-bold mb-4">System Architecture</h3>
+                    <p class="font-sans text-xl text-ivory/60 font-light">Structural mapping and hardware selection optimized for exact load requirements.</p>
+                </div>
+                <div class="w-64 h-64 border border-ivory/10 relative overflow-hidden bg-obsidian rounded-xl hidden md:flex items-center justify-center p-4">
+                    <div class="absolute top-0 left-0 w-full h-[2px] bg-champagne/50 shadow-[0_0_15px_#C9A84C] scanner-line z-10"></div>
+                    <div class="grid grid-cols-6 gap-4 opacity-20 w-full h-full place-items-center">
+                        <div class="w-1 h-1 bg-ivory rounded-full"></div><div class="w-1 h-1 bg-ivory rounded-full"></div><div class="w-1 h-1 bg-ivory rounded-full"></div><div class="w-1 h-1 bg-ivory rounded-full"></div><div class="w-1 h-1 bg-ivory rounded-full"></div><div class="w-1 h-1 bg-ivory rounded-full"></div>
+                        <div class="w-1 h-1 bg-ivory rounded-full"></div><div class="w-1 h-1 bg-ivory rounded-full"></div><div class="w-1 h-1 bg-ivory rounded-full"></div><div class="w-1 h-1 bg-ivory rounded-full"></div><div class="w-1 h-1 bg-ivory rounded-full"></div><div class="w-1 h-1 bg-ivory rounded-full"></div>
+                        <div class="w-1 h-1 bg-ivory rounded-full"></div><div class="w-1 h-1 bg-ivory rounded-full"></div><div class="w-1 h-1 bg-ivory rounded-full"></div><div class="w-1 h-1 bg-ivory rounded-full"></div><div class="w-1 h-1 bg-ivory rounded-full"></div><div class="w-1 h-1 bg-ivory rounded-full"></div>
+                        <div class="w-1 h-1 bg-ivory rounded-full"></div><div class="w-1 h-1 bg-ivory rounded-full"></div><div class="w-1 h-1 bg-ivory rounded-full"></div><div class="w-1 h-1 bg-ivory rounded-full"></div><div class="w-1 h-1 bg-ivory rounded-full"></div><div class="w-1 h-1 bg-ivory rounded-full"></div>
+                        <div class="w-1 h-1 bg-ivory rounded-full"></div><div class="w-1 h-1 bg-ivory rounded-full"></div><div class="w-1 h-1 bg-ivory rounded-full"></div><div class="w-1 h-1 bg-ivory rounded-full"></div><div class="w-1 h-1 bg-ivory rounded-full"></div><div class="w-1 h-1 bg-ivory rounded-full"></div>
+                        <div class="w-1 h-1 bg-ivory rounded-full"></div><div class="w-1 h-1 bg-ivory rounded-full"></div><div class="w-1 h-1 bg-ivory rounded-full"></div><div class="w-1 h-1 bg-ivory rounded-full"></div><div class="w-1 h-1 bg-ivory rounded-full"></div><div class="w-1 h-1 bg-ivory rounded-full"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="sticky top-0 h-screen w-full flex items-center px-6 md:px-16 bg-obsidian z-30 border-t border-ivory/10 shadow-[0_-20px_50px_rgba(0,0,0,0.8)]">
+            <div class="max-w-7xl mx-auto w-full flex flex-col md:flex-row justify-between items-center gap-16">
+                <div class="flex-1 max-w-xl">
+                    <div class="font-mono text-champagne text-sm mb-6">STEP 03</div>
+                    <h3 class="font-sans text-4xl md:text-5xl text-ivory font-bold mb-4">Deployment</h3>
+                    <p class="font-sans text-xl text-ivory/60 font-light">Precision installation followed by rigorous grid synchronization and telemetry activation.</p>
+                </div>
+                <div class="w-64 h-64 flex items-center justify-center text-champagne/40 hidden md:flex">
+                    <i data-lucide="activity" class="w-32 h-32 animate-pulse drop-shadow-[0_0_15px_rgba(201,168,76,0.3)]"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="py-32 px-6 md:px-16 bg-obsidian border-t border-ivory/5">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="font-serif italic text-4xl text-ivory mb-16 text-center">Engineered Environments</h2>
+            <div class="relative aspect-video w-full max-w-5xl mx-auto rounded-4xl overflow-hidden group">
+                <img src="https://images.unsplash.com/photo-1613553507747-5f8d62ad5904?q=80&w=2070&auto=format&fit=crop" alt="Luxury Home Solar" class="w-full h-full object-cover grayscale-[20%] transition-transform duration-1000 group-hover:scale-105" />
+                <div class="absolute inset-0 border-[1px] border-champagne/30 m-6 rounded-3xl pointer-events-none transition-all duration-700 group-hover:m-4 group-hover:border-champagne/60"></div>
+                <div class="absolute bottom-10 left-10 bg-obsidian/80 backdrop-blur px-6 py-4 rounded-xl border border-ivory/10">
+                    <p class="font-mono text-xs text-champagne uppercase tracking-widest mb-1">Surrey Estate</p>
+                    <p class="font-sans text-ivory">14.2kW Array + 20kWh Storage</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-40 px-6 text-center bg-slate border-t border-ivory/5 rounded-t-5xl mt-[-2rem] relative z-40">
+        <h2 class="font-sans font-bold text-5xl md:text-7xl text-ivory mb-6 tracking-tighter">Own your energy.</h2>
+        <p class="font-sans text-xl text-ivory/60 mb-12 max-w-xl mx-auto font-light">
+            Book a private consultation with a certified solar engineer to architect your property's energy independence.
+        </p>
+        <button class="rounded-full bg-ivory text-obsidian px-12 py-6 font-sans font-medium text-lg tracking-wide transition-transform hover:scale-[1.03] duration-500 hover:bg-champagne hover:shadow-[0_0_40px_rgba(201,168,76,0.2)]">
+            Request Energy Assessment
+        </button>
+    </section>
+
+    <footer class="bg-[#050508] text-ivory/60 px-6 py-16 md:px-16 md:py-24 border-t border-ivory/5">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16">
+            <div>
+                <h2 class="font-sans font-bold text-3xl text-ivory mb-2">U Energy Solar.</h2>
+                <p class="font-serif italic text-champagne text-xl">Engineered energy independence.</p>
+                
+                <div class="mt-12 flex items-center gap-3 font-mono text-xs text-[#4ade80] uppercase tracking-widest">
+                    <span class="w-2 h-2 rounded-full bg-[#4ade80] animate-pulse shadow-[0_0_8px_#4ade80]"></span>
+                    System Operational
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-2 gap-8 font-mono text-xs uppercase tracking-widest">
+                <div class="flex flex-col gap-6">
+                    <span class="text-ivory">Contact</span>
+                    <a href="#" class="hover:text-champagne transition-colors">London Office</a>
+                    <a href="#" class="hover:text-champagne transition-colors">Manchester Office</a>
+                    <a href="#" class="hover:text-champagne transition-colors">Direct Inquiry</a>
+                </div>
+                <div class="flex flex-col gap-6">
+                    <span class="text-ivory">Legal</span>
+                    <a href="#" class="hover:text-champagne transition-colors">Terms of Infrastructure</a>
+                    <a href="#" class="hover:text-champagne transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-champagne transition-colors">Grid Compliance</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Initialize GSAP & Telemetry
+        document.addEventListener("DOMContentLoaded", (event) => {
+            gsap.registerPlugin(ScrollTrigger);
+
+            // Hero Cinematic Entrance
+            gsap.from("#hero-bg", {
+                scale: 1.15,
+                duration: 2.5,
+                ease: "power3.out"
+            });
+
+            gsap.from(".hero-anim", {
+                y: 40,
+                opacity: 0,
+                duration: 1.8,
+                stagger: 0.2,
+                ease: "power3.out",
+                delay: 0.2
+            });
+
+            // Feature Cards Entrance
+            gsap.from(".feature-card", {
+                scrollTrigger: {
+                    trigger: "#solutions",
+                    start: "top 70%",
+                },
+                y: 50,
+                opacity: 0,
+                duration: 1.2,
+                stagger: 0.15,
+                ease: "power2.out"
+            });
+
+            // Philosophy Stagger Reveal
+            gsap.from(".phil-word", {
+                scrollTrigger: {
+                    trigger: "#philosophy",
+                    start: "top 60%",
+                },
+                opacity: 0.1,
+                y: 10,
+                duration: 1.2,
+                stagger: 0.1,
+                ease: "power2.out"
+            });
+        });
+    </script>
+</body>
+</html>
